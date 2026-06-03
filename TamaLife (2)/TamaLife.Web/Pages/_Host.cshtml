@@ -1,0 +1,65 @@
+@page "/"
+@namespace TamaLife.Web.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🐾 TamaLife</title>
+    <base href="~/" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Twemoji: замінює стандартні emoji на яскраві SVG від Twitter/X -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* Розмір Twemoji SVG-іконок */
+        img.emoji {
+            height: 1.2em;
+            width: 1.2em;
+            margin: 0 .05em 0 .1em;
+            vertical-align: -0.2em;
+            display: inline-block;
+        }
+
+        /* Більші emoji там де потрібно (аватарки улюбленців) */
+        .pet-avatar img.emoji  { height: 2.2em; width: 2.2em; }
+        .pt-emoji   img.emoji  { height: 1.8em; width: 1.8em; }
+        .shop-emoji img.emoji  { height: 2em;   width: 2em;   }
+        .hero-title img.emoji  { height: 0.9em; width: 0.9em; vertical-align: -0.1em; }
+        .nav-logo   img.emoji  { height: 1em;   width: 1em;   }
+    </style>
+</head>
+<body>
+    <component type="typeof(TamaLife.Web.App)" render-mode="ServerPrerendered" />
+    <script src="_framework/blazor.server.js"></script>
+
+    <script>
+        // Запускаємо Twemoji після завантаження сторінки
+        function applyTwemoji() {
+            twemoji.parse(document.body, {
+                folder: 'svg',
+                ext: '.svg',
+                base: 'https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/'
+            });
+        }
+
+        // Застосовуємо одразу
+        document.addEventListener('DOMContentLoaded', applyTwemoji);
+
+        // Повторно застосовуємо після кожного оновлення Blazor (навігація, ре-рендер)
+        document.addEventListener('blazor:navigated', applyTwemoji);
+
+        // MutationObserver — відслідковує зміни DOM і застосовує Twemoji до нових елементів
+        const observer = new MutationObserver(() => applyTwemoji());
+        observer.observe(document.body, { childList: true, subtree: true });
+    </script>
+</body>
+</html>

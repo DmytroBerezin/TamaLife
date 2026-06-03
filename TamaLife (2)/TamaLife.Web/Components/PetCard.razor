@@ -1,0 +1,109 @@
+@* Компонент: картка одного улюбленця *@
+@inject GameStateService GS
+
+<div class="pet-card @(Pet.IsAlive ? "" : "pet-dead")">
+
+    <div class="pet-header">
+        <span class="pet-avatar">@PetEmoji</span>
+        <div class="pet-info">
+            <h3 class="pet-name">@Pet.Name</h3>
+            <span class="pet-type">@Pet.Type • Вік: @Pet.Age тіків</span>
+        </div>
+        <span class="mood-badge @MoodClass">@Pet.MoodEmoji() @Pet.MoodName()</span>
+    </div>
+
+    @if (Pet.IsAlive)
+    {
+        <div class="pet-stats">
+            <StatBar Emoji="❤️"  Label="Здоров'я" Value="@Pet.Health"    />
+            <StatBar Emoji="🍖"  Label="Голод"    Value="@Pet.Hunger"    Invert="true" />
+            <StatBar Emoji="😊"  Label="Щастя"    Value="@Pet.Happiness" />
+            <StatBar Emoji="⚡"  Label="Енергія"  Value="@Pet.Energy"    />
+        </div>
+
+        <div class="pet-actions">
+            <button class="btn-action btn-feed"  @onclick="OpenFeed"  title="Годувати">🍖 Годувати</button>
+            <button class="btn-action btn-play"  @onclick="OpenPlay"  title="Грати">🎾 Грати</button>
+            <button class="btn-action btn-sleep" @onclick="DoSleep"   title="Спати">💤 Спати</button>
+            <button class="btn-action btn-heal"  @onclick="OpenHeal"  title="Лікувати">💊 Лікувати</button>
+            <button class="btn-action btn-speak" @onclick="DoSpeak"   title="Говорити">🔊 Говорити</button>
+        </div>
+
+        @if (_showItemPicker)
+        {
+            <div class="item-picker">
+                <p class="picker-title">@_pickerTitle</p>
+                @if (!_filteredItems.Any())
+                {
+                    <p class="picker-empty">Немає потрібних предметів. Сходіть у магазин! 🏪</p>
+                }
+                else
+                {
+                    @foreach (var (item, idx) in _filteredItems)
+                    {
+                        <button class="btn-item" @onclick="() => UseItem(idx)">
+                            @item.Emoji @item.Name
+                        </button>
+                    }
+                }
+                <button class="btn-cancel" @onclick="() => _showItemPicker = false">✖ Скасувати</button>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="dead-message">
+            <p>💀 @Pet.Name пішов(ла) за веселкою...</p>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public Pet Pet      { get; set; } = null!;
+    [Parameter] public int PetIndex { get; set; }
+
+    private bool _showItemPicker = false;
+    private string _pickerTitle  = "";
+    private ItemType _filterType = ItemType.Food;
+
+    private List<(Item Item, int Idx)> _filteredItems => GS.Owner!.Inventory
+        .GetAll()
+        .Select((entry, i) => (entry.Item, i + 1))
+        .Where(x => x.Item.ItemType == _filterType)
+        .ToList();
+
+    private string PetEmoji => Pet.Type switch
+    {
+        PetType.Cat    => "🐱",
+        PetType.Dog    => "🐶",
+        PetType.Dragon => "🐉",
+        _              => "🐾"
+    };
+
+    private string MoodClass => Pet.Mood switch
+    {
+        PetMood.Ecstatic or PetMood.Happy   => "mood-happy",
+        PetMood.Content  or PetMood.Neutral => "mood-neutral",
+        PetMood.Sad or PetMood.Miserable    => "mood-sad",
+        PetMood.Sick                        => "mood-sick",
+        _                                   => "mood-dead"
+    };
+
+    private void OpenFeed()  { _filterType = ItemType.Food;     _pickerTitle = "Оберіть їжу:";    _showItemPicker = true; }
+    private void OpenPlay()  { _filterType = ItemType.Toy;      _pickerTitle = "Оберіть іграшку:"; _showItemPicker = true; }
+    private void OpenHeal()  { _filterType = ItemType.Medicine; _pickerTitle = "Оберіть ліки:";   _showItemPicker = true; }
+
+    private void DoSleep()
+    {
+        GS.PutToSleep(PetIndex);
+        _showItemPicker = false;
+    }
+
+    private void DoSpeak() => GS.PetSpeak(PetIndex);
+
+    private void UseItem(int itemIdx)
+    {
+        GS.FeedPet(PetIndex, itemIdx);
+        _showItemPicker = false;
+    }
+}

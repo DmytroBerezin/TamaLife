@@ -1,0 +1,37 @@
+@inherits LayoutComponentBase
+@inject GameStateService GS
+@inject NavigationManager Nav
+
+<div class="app-shell">
+    <nav class="navbar">
+        <span class="nav-logo" @onclick='() => Nav.NavigateTo("/")'>🐾 TamaLife</span>
+
+        @if (GS.IsGameStarted)
+        {
+            <div class="nav-center">
+                <a href="/game" class="nav-link">🏠 Гра</a>
+                <a href="/shop" class="nav-link">🏪 Магазин</a>
+            </div>
+            <div class="nav-right">
+                <span class="coins-badge">💰 @GS.Owner!.Coins</span>
+                <button class="btn-save" @onclick="async () => await GS.SaveGameAsync()">💾</button>
+            </div>
+        }
+    </nav>
+
+    <main class="main-content">
+        @Body
+    </main>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        GS.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        GS.OnChange -= StateHasChanged;
+    }
+}

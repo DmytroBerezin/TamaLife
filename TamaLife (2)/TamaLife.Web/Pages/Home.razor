@@ -1,0 +1,142 @@
+@page "/"
+@inject GameStateService GS
+@inject NavigationManager Nav
+
+<div class="home-page">
+    <div class="hero">
+        <h1 class="hero-title">🐾 TamaLife</h1>
+        <p class="hero-sub">Virtual Pet Simulator</p>
+    </div>
+
+    @if (!_showNewGame && !_showSaves)
+    {
+        <div class="start-buttons">
+            <button class="btn-primary btn-large" @onclick="() => _showNewGame = true">
+                ✨ Нова гра
+            </button>
+            @if (_hasSaves)
+            {
+                <button class="btn-secondary btn-large" @onclick="ShowSaves">
+                    📂 Завантажити
+                </button>
+            }
+        </div>
+    }
+
+    @* ── Нова гра ── *@
+    @if (_showNewGame)
+    {
+        <div class="new-game-form">
+            <h2>Створення персонажа</h2>
+            <div class="form-group">
+                <label>👤 Ваше ім'я:</label>
+                <input @bind="_ownerName" placeholder="Введіть ім'я..." maxlength="20" class="input-field" />
+            </div>
+            <div class="form-group">
+                <label>🐾 Ім'я улюбленця:</label>
+                <input @bind="_petName" placeholder="Введіть ім'я..." maxlength="20" class="input-field" />
+            </div>
+            <div class="form-group">
+                <label>Тип улюбленця:</label>
+                <div class="pet-type-grid">
+                    @foreach (var pt in Enum.GetValues<PetType>())
+                    {
+                        <div class="pet-type-card @(_petType == pt ? "selected" : "")"
+                             @onclick="() => _petType = pt">
+                            <span class="pt-emoji">@PetTypeEmoji(pt)</span>
+                            <span class="pt-name">@pt</span>
+                            <span class="pt-desc">@PetTypeDesc(pt)</span>
+                        </div>
+                    }
+                </div>
+            </div>
+            @if (!string.IsNullOrEmpty(_error))
+            {
+                <p class="form-error">⚠️ @_error</p>
+            }
+            <div class="form-actions">
+                <button class="btn-primary" @onclick="StartGame">🚀 Почати!</button>
+                <button class="btn-ghost"   @onclick="() => _showNewGame = false">← Назад</button>
+            </div>
+        </div>
+    }
+
+    @* ── Список збережень з БД ── *@
+    @if (_showSaves)
+    {
+        <div class="new-game-form">
+            <h2>📂 Збереження у базі даних</h2>
+            @if (_saves.Count == 0)
+            {
+                <p style="color:var(--text-muted)">Збережень не знайдено.</p>
+            }
+            else
+            {
+                <div class="saves-list">
+                    @foreach (var (name, coins, savedAt) in _saves)
+                    {
+                        <div class="save-row">
+                            <div class="save-info">
+                                <span class="save-name">👤 @name</span>
+                                <span class="save-meta">💰 @coins монет · @savedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                            </div>
+                            <button class="btn-primary btn-sm" @onclick="() => LoadSave(name)">
+                                ▶ Грати
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+            <button class="btn-ghost" style="margin-top:12px" @onclick="() => _showSaves = false">← Назад</button>
+        </div>
+    }
+</div>
+
+@code {
+    private bool    _showNewGame = false;
+    private bool    _showSaves   = false;
+    private string  _ownerName   = "";
+    private string  _petName     = "";
+    private PetType _petType     = PetType.Cat;
+    private string  _error       = "";
+    private bool    _hasSaves    = false;
+    private List<(string Name, int Coins, DateTime SavedAt)> _saves = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _hasSaves = await GS.HasAnySaveAsync();
+    }
+
+    private void StartGame()
+    {
+        _error = "";
+        if (string.IsNullOrWhiteSpace(_ownerName)) { _error = "Введіть ваше ім'я!"; return; }
+        if (string.IsNullOrWhiteSpace(_petName))   { _error = "Введіть ім'я улюбленця!"; return; }
+        GS.StartNewGame(_ownerName.Trim(), _petName.Trim(), _petType);
+        Nav.NavigateTo("/game");
+    }
+
+    private async Task ShowSaves()
+    {
+        _saves = await GS.GetAllSavesAsync();
+        _showSaves = true;
+    }
+
+    private async Task LoadSave(string name)
+    {
+        if (await GS.LoadGameByNameAsync(name))
+            Nav.NavigateTo("/game");
+    }
+
+    private static string PetTypeEmoji(PetType t) => t switch
+    {
+        PetType.Cat => "🐱", PetType.Dog => "🐶", PetType.Dragon => "🐉", _ => "🐾"
+    };
+    private static string PetTypeDesc(PetType t) => t switch
+    {
+        PetType.Cat    => "Незалежний, любить сон",
+        PetType.Dog    => "Вірний, любить гру",
+        PetType.Dragon => "Рідкісний, дуже міцний",
+        _              => ""
+    };
+}

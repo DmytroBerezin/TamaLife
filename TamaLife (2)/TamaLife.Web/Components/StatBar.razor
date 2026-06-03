@@ -1,0 +1,25 @@
+@* Компонент: смужка статистики улюбленця *@
+
+<div class="stat-row">
+    <span class="stat-label">@Emoji @Label</span>
+    <div class="stat-bar-wrap">
+        <div class="stat-bar-fill @ColorClass" style="width: @Value%"></div>
+    </div>
+    <span class="stat-value">@Value</span>
+</div>
+
+@code {
+    [Parameter] public string Emoji  { get; set; } = "";
+    [Parameter] public string Label  { get; set; } = "";
+    [Parameter] public int    Value  { get; set; }
+    [Parameter] public bool   Invert { get; set; } // якщо true — менше = краще (голод)
+
+    private string ColorClass
+    {
+        get
+        {
+            int v = Invert ? 100 - Value : Value;
+            return v switch { >= 70 => "bar-green", >= 40 => "bar-yellow", _ => "bar-red" };
+        }
+    }
+}

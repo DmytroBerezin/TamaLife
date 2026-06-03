@@ -1,0 +1,14 @@
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\bin\Debug\net8.0\TamaLife.exe
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\bin\Debug\net8.0\TamaLife.deps.json
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\bin\Debug\net8.0\TamaLife.runtimeconfig.json
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\bin\Debug\net8.0\TamaLife.dll
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\bin\Debug\net8.0\TamaLife.pdb
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\TamaLife.GeneratedMSBuildEditorConfig.editorconfig
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\TamaLife.AssemblyInfoInputs.cache
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\TamaLife.AssemblyInfo.cs
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\TamaLife.csproj.CoreCompileInputs.cache
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\TamaLife.dll
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\refint\TamaLife.dll
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\TamaLife.pdb
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\TamaLife.genruntimeconfig.cache
+C:\Uchoba\kyrsova\TamaLife (2)\TamaLife\obj\Debug\net8.0\ref\TamaLife.dll

@@ -1,0 +1,491 @@
+/* ================================================================
+   TamaLife — Game UI Stylesheet
+   Dark theme з пікселізованим заголовком + сучасними картками
+   ================================================================ */
+
+/* ── Базові змінні ───────────────────────────────────────────── */
+:root {
+    --bg:          #0f0f1a;
+    --bg2:         #16162a;
+    --bg3:         #1e1e35;
+    --card:        #1a1a2e;
+    --card-hover:  #22223d;
+    --border:      #2e2e50;
+    --accent:      #7c3aed;
+    --accent2:     #a855f7;
+    --green:       #22c55e;
+    --yellow:      #eab308;
+    --red:         #ef4444;
+    --blue:        #3b82f6;
+    --orange:      #f97316;
+    --text:        #e2e8f0;
+    --text-muted:  #94a3b8;
+    --radius:      12px;
+    --shadow:      0 4px 24px rgba(0,0,0,.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    min-height: 100vh;
+}
+
+/* ── Навігація ───────────────────────────────────────────────── */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-logo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.nav-center { display: flex; gap: 8px; margin-left: auto; }
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: .2s;
+    font-weight: 600;
+}
+.nav-link:hover { background: var(--bg3); color: var(--text); }
+
+.nav-right { display: flex; align-items: center; gap: 10px; margin-left: 16px; }
+
+.coins-badge {
+    background: linear-gradient(135deg, #92400e, #d97706);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.btn-save {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .2s;
+}
+.btn-save:hover { background: var(--accent); }
+
+/* ── Основний контент ────────────────────────────────────────── */
+.main-content { padding: 24px; max-width: 1280px; margin: 0 auto; }
+.app-shell    { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ── HOME PAGE ───────────────────────────────────────────────── */
+.home-page { display: flex; flex-direction: column; align-items: center; padding: 60px 20px; gap: 40px; }
+
+.hero { text-align: center; }
+
+.hero-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 36px;
+    color: var(--accent2);
+    text-shadow: 0 0 30px rgba(168,85,247,.6), 0 0 60px rgba(168,85,247,.3);
+    margin-bottom: 12px;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 20px rgba(168,85,247,.5); }
+    to   { text-shadow: 0 0 40px rgba(168,85,247,.9), 0 0 80px rgba(168,85,247,.4); }
+}
+
+.hero-sub { color: var(--text-muted); font-size: 16px; letter-spacing: 3px; text-transform: uppercase; }
+
+.start-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+/* ── Форма нової гри ─────────────────────────────────────────── */
+.new-game-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: var(--shadow);
+}
+
+.new-game-form h2 { color: var(--accent2); font-size: 20px; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label { color: var(--text-muted); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+
+.input-field {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: .2s;
+}
+.input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,58,237,.2); }
+.input-sm { padding: 7px 11px; font-size: 13px; }
+
+.pet-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+.pet-type-card {
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: .2s;
+}
+.pet-type-card:hover { border-color: var(--accent2); background: var(--bg3); }
+.pet-type-card.selected { border-color: var(--accent); background: rgba(124,58,237,.15); }
+
+.pt-emoji { font-size: 28px; }
+.pt-name  { font-weight: 700; font-size: 13px; }
+.pt-desc  { color: var(--text-muted); font-size: 11px; text-align: center; }
+
+.form-error  { color: var(--red); font-size: 13px; }
+.form-actions { display: flex; gap: 10px; }
+
+/* ── Кнопки ──────────────────────────────────────────────────── */
+.btn-primary, .btn-secondary, .btn-ghost, .btn-large {
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .2s;
+}
+.btn-primary  { background: var(--accent); color: #fff; }
+.btn-primary:hover  { background: var(--accent2); transform: translateY(-1px); }
+.btn-secondary { background: var(--bg3); border: 1px solid var(--border); color: var(--text); }
+.btn-secondary:hover { background: var(--card-hover); }
+.btn-ghost    { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+.btn-ghost:hover { color: var(--text); background: var(--bg3); }
+.btn-large    { padding: 14px 32px; font-size: 16px; }
+
+.btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 6px; font-weight: 600; border: none; cursor: pointer; transition: .2s; }
+.btn-sm.btn-primary  { background: var(--accent); color: #fff; }
+.btn-sm.btn-ghost    { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+.btn-add  { background: var(--green); color: #000; }
+.btn-tick { background: var(--bg3); border: 1px solid var(--border); color: var(--text); }
+.btn-tick:hover { background: var(--bg2); }
+
+/* ── GAME PAGE ───────────────────────────────────────────────── */
+.game-page {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 900px) { .game-page { grid-template-columns: 1fr; } }
+
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.section-header h2 { font-size: 18px; font-weight: 700; }
+
+.pets-column { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Картка улюбленця ────────────────────────────────────────── */
+.pet-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: .2s;
+}
+.pet-card:hover { border-color: var(--accent); }
+.pet-dead  { opacity: .5; filter: grayscale(1); }
+
+.pet-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.pet-avatar { font-size: 40px; }
+
+.pet-info { flex: 1; }
+.pet-name { font-size: 18px; font-weight: 700; }
+.pet-type { color: var(--text-muted); font-size: 12px; }
+
+.mood-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.mood-happy   { background: rgba(34,197,94,.2);  color: var(--green); }
+.mood-neutral { background: rgba(234,179,8,.2);   color: var(--yellow); }
+.mood-sad     { background: rgba(239,68,68,.15);  color: #f87171; }
+.mood-sick    { background: rgba(249,115,22,.2);  color: var(--orange); }
+.mood-dead    { background: rgba(100,100,100,.2); color: #777; }
+
+/* ── Стат-смужки ─────────────────────────────────────────────── */
+.pet-stats { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+
+.stat-row { display: flex; align-items: center; gap: 10px; }
+.stat-label { width: 90px; font-size: 12px; color: var(--text-muted); }
+
+.stat-bar-wrap {
+    flex: 1;
+    height: 10px;
+    background: var(--bg2);
+    border-radius: 5px;
+    overflow: hidden;
+}
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width .5s ease;
+}
+.bar-green  { background: linear-gradient(90deg, #16a34a, #22c55e); }
+.bar-yellow { background: linear-gradient(90deg, #a16207, #eab308); }
+.bar-red    { background: linear-gradient(90deg, #b91c1c, #ef4444); box-shadow: 0 0 8px rgba(239,68,68,.4); }
+
+.stat-value { width: 28px; text-align: right; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+/* ── Кнопки дій на улюбленці ─────────────────────────────────── */
+.pet-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    flex: 1; min-width: 80px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: .2s;
+    color: #fff;
+}
+.btn-action:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-feed  { background: linear-gradient(135deg, #92400e, #d97706); }
+.btn-play  { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+.btn-sleep { background: linear-gradient(135deg, #312e81, #6366f1); }
+.btn-heal  { background: linear-gradient(135deg, #065f46, #10b981); }
+.btn-speak { background: linear-gradient(135deg, #4a044e, #a855f7); }
+
+/* ── Item Picker ─────────────────────────────────────────────── */
+.item-picker {
+    margin-top: 12px;
+    padding: 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.picker-title { width: 100%; font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+.picker-empty { font-size: 13px; color: var(--text-muted); }
+
+.btn-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+.btn-item:hover   { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-cancel       { background: transparent; border: 1px solid var(--red); color: var(--red); padding: 6px 10px; border-radius: 7px; cursor: pointer; font-size: 12px; }
+.dead-message { text-align: center; padding: 16px; color: var(--text-muted); }
+
+/* ── Додавання улюбленця ─────────────────────────────────────── */
+.add-pet-panel {
+    background: var(--bg2);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+.mini-type-grid { display: flex; gap: 6px; }
+.btn-type {
+    width: 34px; height: 34px;
+    border-radius: 7px;
+    border: 2px solid var(--border);
+    background: var(--bg3);
+    cursor: pointer;
+    font-size: 18px;
+    transition: .2s;
+}
+.btn-type:hover, .btn-type.selected { border-color: var(--accent); background: rgba(124,58,237,.2); }
+
+/* ── Пропуск часу ────────────────────────────────────────────── */
+.time-controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+}
+.tc-label   { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+.tc-buttons { display: flex; gap: 8px; }
+
+/* ── Лог ─────────────────────────────────────────────────────── */
+.log-column {
+    position: sticky;
+    top: 80px;
+}
+
+.log-count {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.game-log {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    height: calc(100vh - 200px);
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.game-log::-webkit-scrollbar { width: 4px; }
+.game-log::-webkit-scrollbar-track { background: var(--bg2); }
+.game-log::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.log-entry {
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+    border-left: 3px solid transparent;
+}
+.log-time  { color: var(--text-muted); white-space: nowrap; font-size: 11px; margin-top: 1px; }
+.log-normal  { background: var(--bg2);                    border-left-color: var(--border); }
+.log-success { background: rgba(34,197,94,.1);            border-left-color: var(--green); }
+.log-warning { background: rgba(234,179,8,.1);            border-left-color: var(--yellow); }
+.log-error   { background: rgba(239,68,68,.1);            border-left-color: var(--red); }
+.log-event   { background: rgba(168,85,247,.1);           border-left-color: var(--accent2); }
+
+/* ── SHOP PAGE ───────────────────────────────────────────────── */
+.shop-page { display: flex; flex-direction: column; gap: 28px; }
+
+.shop-header { display: flex; align-items: center; justify-content: space-between; }
+.shop-header h2 { font-size: 22px; font-weight: 700; }
+
+.coins-display {
+    background: linear-gradient(135deg, #92400e, #d97706);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+}
+
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+.shop-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: .2s;
+}
+.shop-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,58,237,.2); }
+.shop-card-disabled { opacity: .5; pointer-events: none; }
+
+.shop-emoji { font-size: 36px; }
+.shop-info  { flex: 1; }
+.shop-name  { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+.shop-desc  { color: var(--text-muted); font-size: 12px; margin-bottom: 5px; }
+
+.shop-type-badge { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.shop-food     { background: rgba(217,119,6,.2); color: #fbbf24; }
+.shop-toy      { background: rgba(59,130,246,.2); color: #60a5fa; }
+.shop-medicine { background: rgba(16,185,129,.2); color: #34d399; }
+
+.shop-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.shop-price { font-weight: 700; font-size: 14px; color: var(--yellow); }
+
+.btn-buy {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .2s;
+    white-space: nowrap;
+}
+.btn-buy:hover        { background: var(--accent2); transform: scale(1.05); }
+.btn-buy-disabled     { background: var(--bg3); color: var(--text-muted); cursor: not-allowed; }
+
+/* ── Інвентар (в магазині) ───────────────────────────────────── */
+.inventory-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.inventory-section h3 { margin-bottom: 14px; font-size: 16px; }
+.inv-empty { color: var(--text-muted); font-size: 13px; }
+.inv-grid  { display: flex; gap: 10px; flex-wrap: wrap; }
+.inv-item  { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.inv-count { background: var(--accent); color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 700; }
+
+/* ── Лог у магазині ──────────────────────────────────────────── */
+.shop-log { display: flex; flex-direction: column; gap: 4px; }
+
+/* ── Список збережень ────────────────────────────────────────── */
+.saves-list { display: flex; flex-direction: column; gap: 10px; }
+
+.save-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    gap: 12px;
+    transition: .2s;
+}
+.save-row:hover { border-color: var(--accent); }
+
+.save-info { display: flex; flex-direction: column; gap: 3px; }
+.save-name { font-weight: 700; font-size: 15px; }
+.save-meta { color: var(--text-muted); font-size: 12px; }

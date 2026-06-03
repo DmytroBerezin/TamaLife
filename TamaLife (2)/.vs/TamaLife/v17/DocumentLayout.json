@@ -1,0 +1,137 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|TamaLife.Tests\\TamaLife.Tests.csproj|c:\\uchoba\\kyrsova\\tamalife (2)\\tamalife.tests\\tests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B2C3D4E5-F6A7-8901-BCDE-F12345678901}|TamaLife.Tests\\TamaLife.Tests.csproj|solutionrelative:tamalife.tests\\tests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-012345678902}|TamaLife.Web\\TamaLife.Web.csproj|c:\\uchoba\\kyrsova\\tamalife (2)\\tamalife.web\\services\\gamestateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-012345678902}|TamaLife.Web\\TamaLife.Web.csproj|solutionrelative:tamalife.web\\services\\gamestateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-012345678902}|TamaLife.Web\\TamaLife.Web.csproj|c:\\uchoba\\kyrsova\\tamalife (2)\\tamalife.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-012345678902}|TamaLife.Web\\TamaLife.Web.csproj|solutionrelative:tamalife.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-012345678902}|TamaLife.Web\\TamaLife.Web.csproj|c:\\uchoba\\kyrsova\\tamalife (2)\\tamalife.web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C3D4E5F6-A7B8-9012-CDEF-012345678902}|TamaLife.Web\\TamaLife.Web.csproj|solutionrelative:tamalife.web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEFA-123456789003}|TamaLife.Data\\TamaLife.Data.csproj|c:\\uchoba\\kyrsova\\tamalife (2)\\tamalife.data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEFA-123456789003}|TamaLife.Data\\TamaLife.Data.csproj|solutionrelative:tamalife.data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEFA-123456789003}|TamaLife.Data\\TamaLife.Data.csproj|c:\\uchoba\\kyrsova\\tamalife (2)\\tamalife.data\\databaserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEFA-123456789003}|TamaLife.Data\\TamaLife.Data.csproj|solutionrelative:tamalife.data\\databaserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEFA-123456789003}|TamaLife.Data\\TamaLife.Data.csproj|c:\\uchoba\\kyrsova\\tamalife (2)\\tamalife.data\\tamalife.data.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{D4E5F6A7-B8C9-0123-DEFA-123456789003}|TamaLife.Data\\TamaLife.Data.csproj|solutionrelative:tamalife.data\\tamalife.data.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Tests.cs",
+              "DocumentMoniker": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Tests\\Tests.cs",
+              "RelativeDocumentMoniker": "TamaLife.Tests\\Tests.cs",
+              "ToolTip": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Tests\\Tests.cs",
+              "RelativeToolTip": "TamaLife.Tests\\Tests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T19:10:51.721Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Web\\appsettings.json",
+              "RelativeDocumentMoniker": "TamaLife.Web\\appsettings.json",
+              "ToolTip": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Web\\appsettings.json",
+              "RelativeToolTip": "TamaLife.Web\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-30T07:57:04.006Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Web\\Program.cs",
+              "RelativeDocumentMoniker": "TamaLife.Web\\Program.cs",
+              "ToolTip": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Web\\Program.cs",
+              "RelativeToolTip": "TamaLife.Web\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T07:52:05.766Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DatabaseRepository.cs",
+              "DocumentMoniker": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Data\\DatabaseRepository.cs",
+              "RelativeDocumentMoniker": "TamaLife.Data\\DatabaseRepository.cs",
+              "ToolTip": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Data\\DatabaseRepository.cs",
+              "RelativeToolTip": "TamaLife.Data\\DatabaseRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T07:45:31.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "TamaLife.Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Data\\AppDbContext.cs",
+              "RelativeToolTip": "TamaLife.Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAuwB0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T07:45:26.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "TamaLife.Data.csproj",
+              "DocumentMoniker": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Data\\TamaLife.Data.csproj",
+              "RelativeDocumentMoniker": "TamaLife.Data\\TamaLife.Data.csproj",
+              "ToolTip": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Data\\TamaLife.Data.csproj",
+              "RelativeToolTip": "TamaLife.Data\\TamaLife.Data.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-04-30T07:45:21.106Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GameStateService.cs",
+              "DocumentMoniker": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Web\\Services\\GameStateService.cs",
+              "RelativeDocumentMoniker": "TamaLife.Web\\Services\\GameStateService.cs",
+              "ToolTip": "C:\\Uchoba\\kyrsova\\TamaLife (2)\\TamaLife.Web\\Services\\GameStateService.cs",
+              "RelativeToolTip": "TamaLife.Web\\Services\\GameStateService.cs",
+              "ViewState": "AgIAAPAAAAAAAAAAAADwvyUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T07:34:26.299Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
